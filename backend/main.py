@@ -1,5 +1,7 @@
 
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from pathlib import Path
 from fastapi.middleware.cors import CORSMiddleware
 from backend.routes.assistant import router as assistant_router
 from backend.routes.terminal_forecast import router as terminal_forecast_router
@@ -50,3 +52,15 @@ def health_check():
         "status": "healthy",
         "application": "AeroCast AI"
     }
+
+
+@app.get("/download-report")
+def download_capstone_report():
+    pdf_path = Path(__file__).resolve().parents[1] / "reports" / "AEROCAST_AI_CAPSTONE_PROJECT_REPORT.pdf"
+    if not pdf_path.exists():
+        pdf_path = Path(__file__).resolve().parents[2] / "AEROCAST_AI_CAPSTONE_PROJECT_REPORT.pdf"
+    return FileResponse(
+        path=str(pdf_path),
+        filename="AEROCAST_AI_CAPSTONE_PROJECT_REPORT.pdf",
+        media_type="application/pdf"
+    )
