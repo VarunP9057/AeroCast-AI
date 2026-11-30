@@ -1,4 +1,3 @@
-import twinsImage from '../assets/images/twins.png'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
     MapContainer,
@@ -445,7 +444,6 @@ export default function AirportLiveView() {
 
                 <img
                     src="/images/twins.png"
-
                     alt="AeroCast AI 3D Airport Digital Twin"
                     style={{
                         display: 'block',
@@ -455,7 +453,6 @@ export default function AirportLiveView() {
                         border: '2px solid cyan'
                     }}
                 />
-                <p>{String(twinsImage)}</p>
 
             </section>
            
