@@ -36,6 +36,9 @@ catboost_info/
 
 # Backups
 backups/
+*.backup
+*.save
+*_backup.*
 
 # Logs
 *.logfrontend_old/
