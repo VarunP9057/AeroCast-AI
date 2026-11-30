@@ -39,6 +39,7 @@ backups/
 *.backup
 *.save
 *_backup.*
+*.zip
 
 # Logs
 *.logfrontend_old/
